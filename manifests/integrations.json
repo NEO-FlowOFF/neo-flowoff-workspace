@@ -4,40 +4,6 @@
   "workspaceRoot": "/Users/nettomello/neomello/NEO-FlowOFF",
   "integrations": [
     {
-      "id": "token-base-canonical-to-miniapp",
-      "type": "onchain-contract-reference",
-      "status": "observed",
-      "producer": {
-        "repo": "workspace-root",
-        "surface": "manifests/tokens/base-neoflow.json"
-      },
-      "consumer": {
-        "repo": "ceo-escalavel-miniapp",
-        "surface": "wallet connect, mint context e scan link"
-      },
-      "contract": {
-        "summary": "Miniapp aponta para o token canonico em Base Mainnet publicado no workspace root.",
-        "network": "Base Mainnet",
-        "chainId": 8453,
-        "tokenContract": "0x41F4ff3d45DED9C1332e4908F637B75fe83F5d6B"
-      },
-      "dependencies": {
-        "internal": [
-          "neoflw-token-page"
-        ],
-        "external": [
-          "BaseScan",
-          "Reown AppKit"
-        ]
-      },
-      "evidence": [
-        "./ceo-escalavel-miniapp/README.md",
-        "./ceo-escalavel-miniapp/constants.ts",
-        "./manifests/tokens/base-neoflow.json",
-        "/Users/nettomello/neomello/neo-smart-factory/smart-core/deployments/NEOFLW_BASE_MAINNET.md"
-      ]
-    },
-    {
       "id": "token-canonical-path-to-pwa",
       "type": "onchain-contract-reference",
       "status": "partially-aligned",
@@ -227,46 +193,6 @@
         "./pro-ia/app/api/webhook/route.ts",
         "./pro-ia/.env.example",
         "./pro-ia/lib/db.ts"
-      ]
-    },
-    {
-      "id": "miniapp-telegram-bot-and-stars",
-      "type": "bot-webhook-and-checkout",
-      "status": "observed",
-      "producer": {
-        "repo": "ceo-escalavel-miniapp",
-        "surface": "/api/webhook and /api/create-invoice"
-      },
-      "consumer": {
-        "system": "Telegram Bot API",
-        "surface": "bot webhook, createInvoiceLink and pre-checkout"
-      },
-      "contract": {
-        "summary": "Miniapp recebe comandos e pagamentos Telegram, responde ao bot e gera invoice link em Stars.",
-        "headers": [
-          "x-telegram-bot-api-secret-token",
-          "x-telegram-init-data"
-        ],
-        "env": [
-          "TELEGRAM_BOT_TOKEN",
-          "TELEGRAM_WEBHOOK_SECRET",
-          "TELEGRAM_INITDATA_ENFORCE",
-          "WEB_APP_URL",
-          "APP_ORIGIN_ALLOWLIST"
-        ]
-      },
-      "dependencies": {
-        "internal": [
-          "neoflw-token-page"
-        ],
-        "external": [
-          "Telegram Bot API"
-        ]
-      },
-      "evidence": [
-        "./ceo-escalavel-miniapp/api/webhook.js",
-        "./ceo-escalavel-miniapp/api/create-invoice.js",
-        "./ceo-escalavel-miniapp/README.md"
       ]
     },
     {

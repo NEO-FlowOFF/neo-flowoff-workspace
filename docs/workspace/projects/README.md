@@ -45,7 +45,6 @@ Mesmo `id` usado em `manifests/repos.json` e em
 - `neo-flowoff-pwa`
 - `neoflow-content-machine`
 - `pro-ia`
-- `ceo-escalavel-miniapp`
 - `neo-landing-open`
 
 Adicionar conforme cada child consolidar AGENTS.md próprio.

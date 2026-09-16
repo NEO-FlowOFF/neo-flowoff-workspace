@@ -4,69 +4,59 @@
   "workspaceRoot": "/Users/nettomello/neomello/NEO-FlowOFF",
   "repositories": [
     {
-      "name": "ceo-escalavel-miniapp",
-      "localPath": "./ceo-escalavel-miniapp",
-      "remote": "https://github.com/NEO-FlowOFF/ceo-escalavel-miniapp.git",
-      "role": "miniapp de aquisicao, referral, wallet utility e monetizacao Telegram",
+      "name": "flow-links-bio",
+      "localPath": "./flow-links-bio",
+      "remote": "https://github.com/NEO-FlowOFF/flow-links-bio.git",
+      "role": "hub publico de distribuicao e roteamento para propriedades do ecossistema",
       "runtime": {
-        "category": "miniapp-web",
-        "framework": "React 19 + Vite",
-        "node": "18+"
+        "category": "static-site",
+        "framework": "Astro",
+        "node": "workspace-managed"
       },
       "localDevelopment": {
         "primaryCommand": "pnpm dev",
-        "ports": [
-          {
-            "purpose": "playwright-preview",
-            "value": 4173,
-            "source": "playwright.config.ts"
-          }
-        ],
+        "ports": [],
         "notes": [
-          "Vite dev port nao esta fixado em vite.config.ts.",
-          "Playwright sobe preview em 127.0.0.1:4173."
+          "Porta local segue o padrao default do Astro."
         ]
       },
       "deployment": {
-        "primaryPlatform": "vercel",
-        "configFiles": [
-          "./ceo-escalavel-miniapp/vercel.json"
-        ]
+        "primaryPlatform": "cloudflare-pages-inferred",
+        "configFiles": []
       },
       "publicSurface": {
-        "domains": [
-          "https://agente.neoflowoff.agency/"
-        ],
-        "apiEndpoints": [
-          "/api/create-invoice"
-        ],
+        "domains": [],
         "webhookEndpoints": [
-          "/api/webhook"
+          "/api/meta-webhook"
         ],
-        "blockchain": {
-          "network": "Base Mainnet",
-          "chainId": 8453,
-          "tokenContract": "0x41F4ff3d45DED9C1332e4908F637B75fe83F5d6B"
-        }
+        "outboundLinks": [
+          "https://neoflw.xyz/",
+          "https://lp.neoflowoff.agency/",
+          "https://flowpay.cash/",
+          "https://neomello.eth.limo/",
+          "https://tiktokshop.up.railway.app/",
+          "https://neo-convert.site/",
+          "https://neoprotocol.space/"
+        ]
       },
       "dependencies": {
         "internal": [
+          "neo-flw-landing",
           "neoflw-token-page"
         ],
         "external": [
-          "Telegram Bot API",
-          "Reown AppKit",
-          "BaseScan",
-          "Vercel KV"
+          "Cloudflare Pages"
         ]
       },
       "evidence": [
-        "./ceo-escalavel-miniapp/README.md",
-        "./ceo-escalavel-miniapp/vite.config.ts",
-        "./ceo-escalavel-miniapp/api/webhook.js",
-        "./ceo-escalavel-miniapp/api/create-invoice.js",
-        "./ceo-escalavel-miniapp/vercel.json",
-        "./manifests/tokens/base-neoflow.json"
+        "./flow-links-bio/README.md",
+        "./flow-links-bio/SETUP.md",
+        "./flow-links-bio/CONTEXT.md",
+        "./flow-links-bio/SOVEREIGN_DEV.md",
+        "./flow-links-bio/package.json",
+        "./flow-links-bio/src/layouts/Base.astro",
+        "./flow-links-bio/src/pages/hub.astro",
+        "./flow-links-bio/src/data/links.ts"
       ]
     },
     {
@@ -390,13 +380,19 @@
       "remote": "https://github.com/NEO-FlowOFF/neo-digitalfather.git",
       "role": "NEO DigitalFather - Frontend and Agent",
       "runtime": {
-        "category": "unknown",
-        "framework": "unknown",
+        "category": "static-site",
+        "framework": "Vanilla HTML/JS + Python HTTP Server",
         "node": "18+"
       },
       "localDevelopment": {
         "primaryCommand": "pnpm dev",
-        "ports": [],
+        "ports": [
+          {
+            "purpose": "dev-server",
+            "value": 8080,
+            "source": "package.json"
+          }
+        ],
         "notes": []
       },
       "deployment": {
@@ -497,7 +493,7 @@
       "role": "Landing page oficial da NEO-FlowOFF",
       "runtime": {
         "category": "webapp-frontend",
-        "framework": "React 18 + Vite + TailwindCSS",
+        "framework": "Astro 5 + React 18 Islands + TailwindCSS 4",
         "node": "18+"
       },
       "localDevelopment": {
@@ -518,13 +514,12 @@
       },
       "dependencies": {
         "internal": [],
-        "external": [
-          "@base44/sdk"
-        ]
+        "external": []
       },
       "evidence": [
         "./neo-oficial-page/package.json",
-        "./neo-oficial-page/README.md"
+        "./neo-oficial-page/README.md",
+        "./neo-oficial-page/AGENTS.md"
       ]
     }
   ]

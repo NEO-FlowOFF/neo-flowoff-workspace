@@ -56,11 +56,6 @@ Priorizar `high` → `moderate` → `low`. Onde houver breaking change de major 
 - [low] `elliptic` (`<=6.6.1`) — sem patch upstream ainda; documentar como risco aceito/monitorar.
 - `ws` é transitivo de ceramic; se preso, adicionar `overrides: { ws: '^8.20.1' }` no workspace.
 
-### ceo-escalavel-miniapp  (1 vuln)
-
-- [moderate] `ws` (`>=8.0.0 <8.20.1` → **`>=8.20.1`**) — uninitialized memory disclosure
-  (transitivo de `@reown/appkit-adapter-*`). Resolver via override de `ws` se preso.
-
 ### neoflw-token-page  (1 vuln)
 
 - [moderate] `uuid` (`<11.1.1` → **`>=11.1.1`**) — buffer bounds check em v3/v5/v6.
