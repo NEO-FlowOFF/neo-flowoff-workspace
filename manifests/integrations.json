@@ -77,44 +77,6 @@
       ]
     },
     {
-      "id": "flow-links-routing-to-owned-surfaces",
-      "type": "cross-property-routing",
-      "status": "observed",
-      "producer": {
-        "repo": "flow-links-bio",
-        "surface": "public link hub"
-      },
-      "consumer": {
-        "repos": [
-          "neo-flw-landing",
-          "neoflw-token-page"
-        ],
-        "surface": "landing principal e token microsite"
-      },
-      "contract": {
-        "summary": "Hub distribui trafego para ativos estrategicos do ecossistema.",
-        "outboundLinks": [
-          "https://lp.neoflowoff.agency/",
-          "https://neoflw.xyz/",
-          "https://flowpay.cash/"
-        ]
-      },
-      "dependencies": {
-        "internal": [
-          "neo-flw-landing",
-          "neoflw-token-page"
-        ],
-        "external": [
-          "Cloudflare Pages"
-        ]
-      },
-      "evidence": [
-        "./flow-links-bio/src/data/links.ts",
-        "./flow-links-bio/src/pages/index.astro",
-        "./flow-links-bio/src/pages/hub.astro"
-      ]
-    },
-    {
       "id": "landing-flowpay-charge-proxy",
       "type": "server-to-server-http",
       "status": "observed",

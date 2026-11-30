@@ -44,7 +44,6 @@ Mesmo `id` usado em `manifests/repos.json` e em
 - `neo-flw-landing`
 - `neo-flowoff-pwa`
 - `neoflow-content-machine`
-- `flow-links-bio`
 - `pro-ia`
 - `ceo-escalavel-miniapp`
 - `neo-landing-open`

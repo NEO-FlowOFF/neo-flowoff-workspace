@@ -70,7 +70,6 @@ NEO-FlowOFF/
 
 ```text
 ceo-escalavel-miniapp
-flow-links-bio
 neo-digitalfather
 neo-flw-landing
 neo-landing-open
@@ -82,6 +81,9 @@ neoflowoff-chat-ui
 neoflw-token-page
 pro-ia
 ```
+
+O `flow-links-bio` foi descontinuado no workspace.
+O histórico permanece no [GitHub](https://github.com/NEO-FlowOFF/flow-links-bio).
 
 > Observação:
 > `neoflw-token-page` está saneado, sem espaço ao fim do nome local.

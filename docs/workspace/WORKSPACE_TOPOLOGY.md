@@ -26,8 +26,8 @@ a partir dos manifests canonicos.
 workspace  | neo-flowoff-workspace
 org        | NEO-FlowOFF
 mode       | control-plane
-repos      | 11
-integracoes| 13
+repos      | 10
+integracoes| 12
 guia-md    | ./MARKDOWN_STYLE_GUIDE.md
 ```
 
@@ -39,7 +39,6 @@ guia-md    | ./MARKDOWN_STYLE_GUIDE.md
 repo                    | deploy                         | local | public
 ------------------------|--------------------------------|-------|------------------------------
 ceo-escalavel-miniapp   | vercel                         | 4173  | agente.neoflowoff.agency
-flow-links-bio          | cloudflare-pages-inferred      | -     | flow-links-bio.pages.dev +1
 neo-flw-landing         | vercel                         | -     | lp.neoflowoff.agency
 neo-landing-open        | vercel-inferred                | -     | neo-landing-open.vercel.app
 neoflow-content-machine | fly-io                         | 3001  | -
@@ -57,7 +56,6 @@ neo-oficial-page        | vercel                         | -     | neoflowoff.ag
 
 ```text
 ceo-escalavel-miniapp | miniapp de aquisicao, referral, wallet utility e monetizacao Telegram
-flow-links-bio | hub publico de distribuicao e roteamento para propriedades do ecossistema
 neo-flw-landing | vitrine de produtos, catálogo comercial e links de checkout usados pela operação de commerce da neoflowoff.agency, com proxy de pagamento, webhooks e tracking server-side
 neo-landing-open | landing publica aberta com captura de leads e prova de stack
 neoflow-content-machine | engine de criacao, aprovacao, assets e distribuicao multicanal
@@ -75,7 +73,6 @@ neo-oficial-page | Landing page oficial da NEO-FlowOFF
 
 ```text
 ceo-escalavel-miniapp | /api/webhook
-flow-links-bio | /api/meta-webhook
 neo-flw-landing | /api/payment-webhook, /api/webhook, /api/meta-webhook
 pro-ia | /api/webhook
 ```
@@ -87,7 +84,6 @@ pro-ia | /api/webhook
 ```text
 token-base-canonical-to-miniapp | observed | workspace-root -> ceo-escalavel-miniapp
 token-canonical-path-to-pwa | partially-aligned | workspace-root -> neo-flowoff-pwa
-flow-links-routing-to-owned-surfaces | observed | flow-links-bio -> neo-flw-landing,neoflw-token-page
 landing-flowpay-charge-proxy | observed | neo-flw-landing -> FlowPay
 landing-payment-webhook-confirmation | observed | FlowPay or Woovi -> neo-flw-landing
 landing-meta-tracking-stack | observed | neo-flw-landing -> Meta Ads stack
