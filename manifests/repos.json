@@ -4,62 +4,6 @@
   "workspaceRoot": "/Users/nettomello/neomello/NEO-FlowOFF",
   "repositories": [
     {
-      "name": "flow-links-bio",
-      "localPath": "./flow-links-bio",
-      "remote": "https://github.com/NEO-FlowOFF/flow-links-bio.git",
-      "role": "hub publico de distribuicao e roteamento para propriedades do ecossistema",
-      "runtime": {
-        "category": "static-site",
-        "framework": "Astro",
-        "node": "workspace-managed"
-      },
-      "localDevelopment": {
-        "primaryCommand": "pnpm dev",
-        "ports": [],
-        "notes": [
-          "Porta local segue o padrao default do Astro."
-        ]
-      },
-      "deployment": {
-        "primaryPlatform": "cloudflare-pages-inferred",
-        "configFiles": []
-      },
-      "publicSurface": {
-        "domains": [],
-        "webhookEndpoints": [
-          "/api/meta-webhook"
-        ],
-        "outboundLinks": [
-          "https://neoflw.xyz/",
-          "https://lp.neoflowoff.agency/",
-          "https://flowpay.cash/",
-          "https://neomello.eth.limo/",
-          "https://tiktokshop.up.railway.app/",
-          "https://neo-convert.site/",
-          "https://neoprotocol.space/"
-        ]
-      },
-      "dependencies": {
-        "internal": [
-          "neo-flw-landing",
-          "neoflw-token-page"
-        ],
-        "external": [
-          "Cloudflare Pages"
-        ]
-      },
-      "evidence": [
-        "./flow-links-bio/README.md",
-        "./flow-links-bio/SETUP.md",
-        "./flow-links-bio/CONTEXT.md",
-        "./flow-links-bio/SOVEREIGN_DEV.md",
-        "./flow-links-bio/package.json",
-        "./flow-links-bio/src/layouts/Base.astro",
-        "./flow-links-bio/src/pages/hub.astro",
-        "./flow-links-bio/src/data/links.ts"
-      ]
-    },
-    {
       "name": "neo-flw-landing",
       "localPath": "./neo-flw-landing",
       "remote": "https://github.com/NEO-FlowOFF/neo-flw-landing.git",

@@ -21,6 +21,9 @@ neoflw-token/
 neoflw-token-page*/
 pro-ia/
 
+# ADR-002: local project with private records
+/thay-tattoo-ink/
+
 # Local scratch area not mapped as a tracked repo
 neoflowoff/
 .pnpm-store/
