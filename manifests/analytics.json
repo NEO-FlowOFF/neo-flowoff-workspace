@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "2026-12-18",
+  "organization": "NEO-FlowOFF",
+  "workspaceRoot": "/Users/nettomello/neomello/NEO-FlowOFF",
+  "authority": "Fonte única de IDs GA4 e política CSP para superfícies *.neoflowoff.agency. Repos filhos replicam o valor; scripts/ga4-doctor detecta drift.",
+  "verifiedAt": "2026-12-18T17:35:00-03:00",
+  "verifiedBy": "analyticsadmin.googleapis.com v1beta (accountSummaries + dataStreams)",
+  "ga4": {
+    "account": {
+      "name": "accounts/135105951",
+      "displayName": "Node Neo"
+    },
+    "property": {
+      "name": "properties/484621286",
+      "displayName": "FlowOFF Netto",
+      "timeZone": "America/Sao_Paulo",
+      "currencyCode": "BRL"
+    },
+    "dataStream": {
+      "name": "properties/484621286/dataStreams/10494498886",
+      "displayName": "principal",
+      "type": "WEB_DATA_STREAM",
+      "defaultUri": "https://www.neoflowoff.agency"
+    },
+    "measurementId": "G-EQRKXQD7FW",
+    "deprecatedMeasurementIds": [
+      {
+        "id": "G-5VD6EVN3C4",
+        "reason": "Não pertence ao stream 10494498886 nem a propriedade visível para a conta CLI. Usado por neo-sdr-chat até 2026-12-18."
+      }
+    ],
+    "access": {
+      "owner": "nettoaeb1@gmail.com",
+      "cliPrincipal": "mello.neoprotocol@gmail.com",
+      "cliPermission": "canEdit"
+    }
+  },
+  "cli": {
+    "gcloudConfigDir": "/Users/nettomello/neomello/.gcloud",
+    "quotaProject": "neo-genai-vault-01",
+    "oauthClientFile": "/Users/nettomello/neomello/secrets/ga4-oauth-client.json",
+    "oauthClientNote": "Client OAuth Desktop 'neo-ga4-cli' em neo-genai-vault-01, app em modo Testando com mello.neoprotocol@gmail.com como test user. O client padrão do gcloud é bloqueado para escopos de Analytics.",
+    "enabledApis": [
+      "analyticsadmin.googleapis.com",
+      "analyticsdata.googleapis.com"
+    ],
+    "runbook": "./docs/workspace/ANALYTICS_GA4.md"
+  },
+  "deliveryModes": {
+    "cloudflare-tag-gateway": {
+      "summary": "gtag servido first-party via Cloudflare Google Tag Gateway no path /n4py.",
+      "scriptSrc": "/n4py/gtag/js?id=<measurementId>"
+    },
+    "direct-gtag": {
+      "summary": "gtag carregado direto do Google.",
+      "scriptSrc": "https://www.googletagmanager.com/gtag/js?id=<measurementId>"
+    }
+  },
+  "cspPolicy": {
+    "appliesTo": "Toda superfície *.neoflowoff.agency que emite Content-Security-Policy e carrega GA4.",
+    "scriptSrc": [
+      "https://www.googletagmanager.com"
+    ],
+    "connectSrc": [
+      "https://www.google-analytics.com",
+      "https://analytics.google.com",
+      "https://*.analytics.google.com",
+      "https://www.google.com"
+    ],
+    "notes": [
+      "https://*.analytics.google.com não cobre o domínio raiz https://analytics.google.com.",
+      "https://www.google.com recebe /g/collect quando Google Signals/Ads está ativo."
+    ]
+  },
+  "consumers": [
+    {
+      "host": "neoflowoff.agency",
+      "probeUrl": "https://neoflowoff.agency",
+      "repo": "neo-flw-landing",
+      "localPath": "./neo-flw-landing",
+      "surfaceFile": "src/layouts/Base.astro",
+      "deliveryMode": "cloudflare-tag-gateway",
+      "emitsCsp": false
+    },
+    {
+      "host": "chat.neoflowoff.agency",
+      "probeUrl": "https://chat.neoflowoff.agency/chat",
+      "repo": "neo-sdr-chat",
+      "localPath": "../Chat-as-a-Protocol/neo-sdr-chat",
+      "surfaceFile": "src/layouts/Base.astro",
+      "cspFile": "src/middleware.ts",
+      "deliveryMode": "direct-gtag",
+      "emitsCsp": true,
+      "deploy": {
+        "platform": "railway",
+        "project": "neo-flowoff",
+        "service": "neo-sdr-chat"
+      }
+    }
+  ]
+}
