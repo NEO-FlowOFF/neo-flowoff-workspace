@@ -69,21 +69,18 @@ NEO-FlowOFF/
 ## ⧇ Repositórios Soberanos
 
 ```text
-ceo-escalavel-miniapp
 neo-digitalfather
 neo-flw-landing
 neo-landing-open
 neo-landing-sdr
 neo-oficial-page
-neo-sdr-adapter
 neoflow-content-machine
-neoflowoff-chat-ui
 neoflw-token-page
 pro-ia
+thay-tattoo-ink
 ```
 
-O `flow-links-bio` foi descontinuado no workspace.
-O histórico permanece no [GitHub](https://github.com/NEO-FlowOFF/flow-links-bio).
+`flow-links-bio`, `ceo-escalavel-miniapp` e `neo-sdr-adapter` estão arquivados/ausentes do checkout local (histórico preservado no [GitHub](https://github.com/NEO-FlowOFF/flow-links-bio)).
 
 > Observação:
 > `neoflw-token-page` está saneado, sem espaço ao fim do nome local.
