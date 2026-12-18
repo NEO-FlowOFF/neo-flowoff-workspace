@@ -2,17 +2,13 @@
   "schemaVersion": "2026-12-18",
   "organization": "NEO-FlowOFF",
   "workspaceRoot": "/Users/nettomello/neomello/NEO-FlowOFF",
-  "authority": "Fonte única de IDs GA4 e política CSP para superfícies *.neoflowoff.agency. Repos filhos replicam o valor; scripts/ga4-doctor detecta drift.",
+  "authority": "Fonte única de Measurement ID GA4 e política CSP para superfícies *.neoflowoff.agency. Repos filhos replicam o valor; scripts/ga4-doctor detecta drift.",
   "verifiedAt": "2026-12-18T17:35:00-03:00",
-  "verifiedBy": "analyticsadmin.googleapis.com v1beta (accountSummaries + dataStreams)",
+  "verifiedBy": "analyticsadmin.googleapis.com v1beta + analyticsdata.googleapis.com v1beta",
   "ga4": {
-    "account": {
-      "name": "accounts/135105951",
-      "displayName": "Node Neo"
-    },
     "property": {
       "name": "properties/484621286",
-      "displayName": "FlowOFF Netto",
+      "displayName": "FlowOFF",
       "timeZone": "America/Sao_Paulo",
       "currencyCode": "BRL"
     },
@@ -26,20 +22,15 @@
     "deprecatedMeasurementIds": [
       {
         "id": "G-5VD6EVN3C4",
-        "reason": "Não pertence ao stream 10494498886 nem a propriedade visível para a conta CLI. Usado por neo-sdr-chat até 2026-12-18."
+        "reason": "Descontinuado em 2026-12-18 (fora do stream canônico). Proibido em código novo."
       }
-    ],
-    "access": {
-      "owner": "nettoaeb1@gmail.com",
-      "cliPrincipal": "mello.neoprotocol@gmail.com",
-      "cliPermission": "canEdit"
-    }
+    ]
   },
   "cli": {
-    "gcloudConfigDir": "/Users/nettomello/neomello/.gcloud",
-    "quotaProject": "neo-genai-vault-01",
-    "oauthClientFile": "/Users/nettomello/neomello/secrets/ga4-oauth-client.json",
-    "oauthClientNote": "Client OAuth Desktop 'neo-ga4-cli' em neo-genai-vault-01, app em modo Testando com mello.neoprotocol@gmail.com como test user. O client padrão do gcloud é bloqueado para escopos de Analytics.",
+    "envOverrides": [
+      "CLOUDSDK_CONFIG",
+      "GA4_QUOTA_PROJECT"
+    ],
     "enabledApis": [
       "analyticsadmin.googleapis.com",
       "analyticsdata.googleapis.com"
@@ -90,12 +81,7 @@
       "surfaceFile": "src/layouts/Base.astro",
       "cspFile": "src/middleware.ts",
       "deliveryMode": "direct-gtag",
-      "emitsCsp": true,
-      "deploy": {
-        "platform": "railway",
-        "project": "neo-flowoff",
-        "service": "neo-sdr-chat"
-      }
+      "emitsCsp": true
     }
   ]
 }

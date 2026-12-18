@@ -12,7 +12,7 @@ Usage:
   python3 scripts/ga4-doctor --api      # repo + live + GA4 Admin/Data API
   python3 scripts/ga4-doctor --offline  # repo only
 
-Never prints access tokens.
+Never prints access tokens or credentials.
 """
 
 from __future__ import annotations
@@ -144,31 +144,52 @@ def check_live(consumer: dict, manifest: dict, report: Report) -> None:
             report.ok(f"live {consumer['host']}: {directive} cobre GA4")
 
 
-def access_token(manifest: dict) -> str | None:
+def gcloud_env() -> dict[str, str]:
     env = dict(os.environ)
-    env["CLOUDSDK_CONFIG"] = manifest["cli"]["gcloudConfigDir"]
-    result = subprocess.run(
+    if not env.get("CLOUDSDK_CONFIG"):
+        sibling_gcloud = ROOT.parent / ".gcloud"
+        if sibling_gcloud.is_dir():
+            env["CLOUDSDK_CONFIG"] = str(sibling_gcloud)
+    return env
+
+
+def resolve_adc_and_quota() -> tuple[str | None, str | None]:
+    env = gcloud_env()
+    token_proc = subprocess.run(
         ["gcloud", "auth", "application-default", "print-access-token", "--quiet"],
         capture_output=True,
         text=True,
         env=env,
         check=False,
     )
-    token = result.stdout.strip()
-    return token or None
+    token = token_proc.stdout.strip() or None
+
+    quota = env.get("GA4_QUOTA_PROJECT")
+    if not quota:
+        proj_proc = subprocess.run(
+            ["gcloud", "config", "get-value", "project", "--quiet"],
+            capture_output=True,
+            text=True,
+            env=env,
+            check=False,
+        )
+        quota = proj_proc.stdout.strip() or None
+    return token, quota
 
 
-def google_api(url: str, token: str, quota_project: str, payload: dict | None = None) -> dict:
+def google_api(url: str, token: str, quota_project: str | None, payload: dict | None = None) -> dict:
     data = json.dumps(payload).encode("utf-8") if payload is not None else None
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Content-Type": "application/json",
+    }
+    if quota_project:
+        headers["X-Goog-User-Project"] = quota_project
     request = urllib.request.Request(
         url,
         data=data,
         method="POST" if data else "GET",
-        headers={
-            "Authorization": f"Bearer {token}",
-            "X-Goog-User-Project": quota_project,
-            "Content-Type": "application/json",
-        },
+        headers=headers,
     )
     try:
         with urllib.request.urlopen(request, timeout=20) as response:
@@ -180,13 +201,12 @@ def google_api(url: str, token: str, quota_project: str, payload: dict | None = 
 
 def check_api(manifest: dict, report: Report) -> None:
     print("\n[api] GA4 Admin/Data API")
-    token = access_token(manifest)
+    token, quota = resolve_adc_and_quota()
     if not token:
         report.fail("sem ADC válido; ver cli.runbook em manifests/analytics.json")
         return
 
     ga4 = manifest["ga4"]
-    quota = manifest["cli"]["quotaProject"]
     stream = google_api(f"https://analyticsadmin.googleapis.com/v1beta/{ga4['dataStream']['name']}", token, quota)
     if "error" in stream:
         report.fail(f"dataStream: HTTP {stream['error']['code']}")
