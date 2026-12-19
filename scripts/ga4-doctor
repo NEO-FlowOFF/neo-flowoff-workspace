@@ -57,7 +57,12 @@ def load_manifest() -> dict:
 
 
 def check_repo(consumer: dict, expected_id: str, report: Report) -> None:
-    repo_path = (ROOT / consumer["localPath"]).resolve()
+    local_path = consumer.get("localPath")
+    if not local_path:
+        owner = consumer.get("ownerNode", "outro nó")
+        report.ok(f"repo {consumer['repo']}: soberano em {owner} (validado via live/API)")
+        return
+    repo_path = (ROOT / local_path).resolve()
     if not (repo_path / ".git").exists():
         report.warn(f"repo ausente localmente: {repo_path}")
         return
