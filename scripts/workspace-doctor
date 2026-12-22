@@ -71,6 +71,15 @@ def main() -> int:
         repo_path = (ROOT / repo["localPath"]).resolve()
 
         if not repo_path.exists():
+            if repo.get("localCheckoutRequired", True) is False:
+                print(
+                    f"{repo['name'].ljust(name_width)}  "
+                    f"{'remote-only'.ljust(status_width)}  "
+                    f"{'-'.ljust(branch_width)}  "
+                    f"{'remote'.ljust(state_width)}  "
+                    f"{repo.get('remote', str(repo_path))}"
+                )
+                continue
             failures += 1
             print(
                 f"{repo['name'].ljust(name_width)}  "

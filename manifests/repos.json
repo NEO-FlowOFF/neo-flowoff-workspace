@@ -360,7 +360,9 @@
       "name": "neo-sdr-adapter",
       "localPath": "./neo-sdr-adapter",
       "remote": "https://github.com/NEO-FlowOFF/neo-sdr-adapter.git",
-      "role": "TODO: describe role",
+      "workspacePresence": "remote-canonical",
+      "localCheckoutRequired": false,
+      "role": "FlowOFF SDR Adapter (remote-canonical, sem checkout local obrigatório)",
       "runtime": {
         "category": "unknown",
         "framework": "unknown",
