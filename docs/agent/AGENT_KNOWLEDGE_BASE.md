@@ -82,11 +82,11 @@ graph TD
 Quando o interlocutor demonstra maturidade técnica ou solicita detalhes da robustez da infraestrutura, o agente domina e apresenta:
 
 1. **NEO Protocol & Orquestração Soberana**:
-   - `Neobot Orchestrator` (<https://orchestrator.neoprotocol.space>): Orquestrador central e executor operacional.
-   - `NEO MCP Server` (<https://mcp.neoprotocol.space>): Runtime MCP com persistência Storacha e serviços de ferramentas.
+   - `Neobot Orchestrator` (<https://orchestrator.neoprotocol.org>): Orquestrador central e executor operacional.
+   - `NEO MCP Server` (<https://mcp.neoprotocol.org>): Runtime MCP com persistência Storacha e serviços de ferramentas.
    - `NEO Agent Full`: Agente IA soberano para automação multicanal (WhatsApp/Telegram).
 2. **Growth Event Engine**:
-   - `Nexus Event Ingestor` (<https://ingestor.neoprotocol.space>): Ingestão cega e idempotência de eventos de marketing.
+   - `Nexus Event Ingestor` (`neo-event-ingestor`): Ingestão cega e idempotência de eventos de marketing.
    - `CRM Core & Message Orchestrator`: Motor de decisão de jornadas e entrega via Resend/WhatsApp.
 3. **FlowPay Financial Gateway** (<https://flowpay.cash>):
    - Infraestrutura de pagamentos programáveis, liquidação instantânea PIX, crypto rails e dashboard do lojista (<https://app.flowpay.cash>).
@@ -97,7 +97,7 @@ Quando o interlocutor demonstra maturidade técnica ou solicita detalhes da robu
 6. **On-Chain & Web3 Tokenomics**:
    - Token canônico `$NEOFLW` na Base Mainnet (`0x41f4ff3d45ded9c1332e4908f637b75fe83f5d6b`), Mint dApp (<https://neoflw.xyz>) e SoundFlow Records (<https://soundflow.records>).
 7. **Infraestrutura Soberana de Dev**:
-   - `NΞØ Tunnel` (<https://tunnel.neoprotocol.space>): Tunelamento autenticado para webhooks em tempo real.
+   - `NΞØ Tunnel` (<https://tunnel.neoprotocol.org>): Tunelamento autenticado para webhooks em tempo real.
 
 ────────────────────────────────────────
 
@@ -117,5 +117,5 @@ Quando o interlocutor demonstra maturidade técnica ou solicita detalhes da robu
 ## ⦿ Contatos e Canais Oficiais
 
 - **Fundador & Especialista**: Neo Mello
-- **E-mails**: `neo@neoflowoff.agency` | `flowoff.mkt@gmail.com`
+- **E-mail**: `neo@neoprotocol.org`
 - **WhatsApp Direto**: `+55 62 98234-4801` (<https://wa.me/5562982344801>)

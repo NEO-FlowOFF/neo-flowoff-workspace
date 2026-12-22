@@ -270,7 +270,7 @@ escolha a geometria e a consistência técnica.
 ▓▓▓ NΞØ MELLØ
 ────────────────────────────────────────
 Core Architect · NΞØ Protocol
-neo@neoprotocol.space
+neo@neoprotocol.org
 
 "Code is law. Expand until
 chaos becomes protocol."
